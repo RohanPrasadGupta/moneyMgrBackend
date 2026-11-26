@@ -164,6 +164,14 @@ MongoDB stores the real newlines; the frontend should render with `white-space: 
 
 **Note on route order:** the static report/analysis routes are declared before `/api/data/:id` in `dataRoutes.js` — that ordering matters in Express, or `:id` would greedily match paths like `report` or `dataReportAll`.
 
+### Export — `routes/exportRoutes.js` → `controller/exportController.js`
+
+| Method | Path | Returns |
+|---|---|---|
+| GET | `/api/export` | `{ data: { exportedAt, transactions, notes, categories, currencies } }` — every `Data`, `Notes`, `Category` and `Currency` document as stored (no cache, no paging) |
+
+Used by the frontend's **Export Data → Download Excel backup**, which MoneyMgr v2 restores from.
+
 ## Business logic worth knowing
 
 - **Category/income/expense aggregation** (`dataReportAll`, `dataAnalysis/:year`, `dataAnalysis/:year/:month`) groups by the raw `category` string on each transaction and sums `amount` — there's no join against the `Category` collection and **no currency conversion**, so totals across mixed currencies are a simple sum, not a true multi-currency aggregate.
